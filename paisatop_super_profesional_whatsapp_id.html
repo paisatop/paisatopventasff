@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAISATOP — Tu tienda gaming</title>
+<meta name="description" content="PAISATOP — Diamantes y productos digitales para gamers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ff1744;--red2:#ff3b5f;--dark:#050507;--panel:#0d0e12;--panel2:#121319;--line:#252730;--text:#f8f8fa;--muted:#9a9da8}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:#050507;color:var(--text);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 85%);z-index:-2}
+a{text-decoration:none;color:inherit}.wrap{width:min(1180px,92%);margin:auto}
+header{position:fixed;top:0;width:100%;z-index:50;background:rgba(5,5,7,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:24px;font-weight:900;letter-spacing:2px}.brand b{color:var(--red)}
+nav{display:flex;gap:30px;font-size:13px;font-weight:700;color:#c9cbd2}nav a:hover{color:#fff}
+.navcta{background:#fff;color:#09090b;padding:11px 17px;border-radius:10px;font-weight:800;font-size:13px}
+.hero{min-height:780px;padding:170px 0 100px;position:relative;display:flex;align-items:center;text-align:center;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}.o1{width:520px;height:520px;background:rgba(255,23,68,.17);top:70px;left:50%;transform:translateX(-50%)}.o2{width:240px;height:240px;background:rgba(255,23,68,.11);right:-80px;top:300px}
+.hero-inner{position:relative;width:100%}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #51202a;background:#16090d;color:#ff8297;padding:8px 13px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.5px;margin-bottom:25px}
+.hero h1{font-size:clamp(50px,8vw,94px);line-height:.92;letter-spacing:-5px;font-weight:900}.hero h1 span{color:var(--red);text-shadow:0 0 45px rgba(255,23,68,.3)}
+.hero p{max-width:690px;margin:27px auto;color:#aeb1ba;line-height:1.7;font-size:16px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.primary{background:linear-gradient(135deg,var(--red),#c9002d);padding:15px 22px;border-radius:12px;font-weight:900;box-shadow:0 15px 45px rgba(255,23,68,.2);transition:.2s}.primary:hover{transform:translateY(-3px);box-shadow:0 20px 55px rgba(255,23,68,.3)}
+.secondary{border:1px solid var(--line);background:#101116;padding:15px 22px;border-radius:12px;font-weight:800;color:#ddd}
+.stats{margin:65px auto 0;display:flex;justify-content:center;gap:0;width:min(700px,100%);border:1px solid var(--line);border-radius:17px;background:rgba(13,14,18,.75);overflow:hidden}.stat{flex:1;padding:19px 10px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{display:block;font-size:18px}.stat span{color:var(--muted);font-size:11px;margin-top:5px;display:block}
+section{padding:85px 0}.heading{text-align:center;margin-bottom:40px}.heading .mini{color:var(--red);font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.heading h2{font-size:38px;letter-spacing:-1.5px;margin-top:8px}.heading p{color:var(--muted);font-size:14px;margin-top:9px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{background:linear-gradient(145deg,#111217,#0a0b0e);border:1px solid var(--line);border-radius:20px;padding:25px;position:relative;overflow:hidden;transition:.25s}.product:hover{transform:translateY(-7px);border-color:#65202d;box-shadow:0 25px 70px rgba(0,0,0,.45)}
+.product.featured{border-color:#7a1b2c;background:radial-gradient(circle at 80% 0,rgba(255,23,68,.12),transparent 38%),linear-gradient(145deg,#141116,#0a0b0e)}
+.ribbon{position:absolute;top:16px;right:16px;background:var(--red);font-size:9px;font-weight:900;padding:7px 9px;border-radius:7px}
+.diamond{font-size:45px;margin:5px 0 16px;filter:drop-shadow(0 5px 15px rgba(70,170,255,.2))}
+.product h3{font-size:20px}.sub{color:var(--muted);font-size:12px;margin-top:5px}.price{font-size:29px;font-weight:900;margin:20px 0}.price small{font-size:11px;color:#777;font-weight:600}.buy{width:100%;border:0;background:#1a1b21;color:#fff;border:1px solid #2b2d36;padding:13px;border-radius:11px;font-weight:900;cursor:pointer;transition:.2s}.buy:hover,.featured .buy{background:linear-gradient(135deg,var(--red),#cf002f);border-color:transparent}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.benefit{background:#0c0d10;border:1px solid var(--line);padding:27px;border-radius:18px}.benefit .ico{font-size:27px}.benefit h3{font-size:16px;margin:13px 0 7px}.benefit p{font-size:13px;color:var(--muted);line-height:1.6}
+.banner{border:1px solid #5d1b28;border-radius:25px;padding:42px;background:radial-gradient(circle at 100% 50%,rgba(255,23,68,.16),transparent 40%),linear-gradient(110deg,#19070b,#0c0d10 55%);display:flex;align-items:center;justify-content:space-between;gap:30px}.banner h2{font-size:32px}.banner p{color:#aaa;margin-top:8px;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:25px;border-radius:18px;background:#0d0e12;border:1px solid var(--line)}.num{width:34px;height:34px;border-radius:10px;background:#211016;color:#ff5a74;display:grid;place-items:center;font-weight:900;margin-bottom:15px}.step h3{font-size:15px}.step p{color:var(--muted);font-size:12px;line-height:1.6;margin-top:7px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:#6f727c;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px}.foot strong{color:#ddd}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,25px);background:#17181d;border:1px solid #373943;border-radius:13px;padding:14px 18px;font-size:13px;font-weight:800;opacity:0;transition:.25s;z-index:100;box-shadow:0 15px 45px #000}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.25s;z-index:90}.modal.open{opacity:1;visibility:visible}
+.modal-box{width:min(450px,100%);background:linear-gradient(145deg,#17181e,#0b0c0f);border:1px solid #3a2027;border-radius:24px;padding:30px;position:relative;box-shadow:0 30px 100px rgba(0,0,0,.65);transform:translateY(15px);transition:.25s}.modal.open .modal-box{transform:translateY(0)}
+.close{position:absolute;right:15px;top:12px;border:0;background:#202127;color:#aaa;width:34px;height:34px;border-radius:10px;font-size:24px;cursor:pointer}.close:hover{color:#fff}
+.modal-icon{font-size:42px;margin-bottom:10px}.modal-box .mini{font-size:10px;font-weight:900;color:var(--red);letter-spacing:1.5px}.modal-box h2{font-size:25px;margin-top:7px}.modal-sub{color:var(--muted);font-size:13px;line-height:1.5;margin:8px 0 18px}.selected{background:#211015;border:1px solid #55202b;color:#ff9aaa;border-radius:11px;padding:12px;font-size:12px;font-weight:800;margin-bottom:18px}
+.modal-box label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}.modal-box input{width:100%;padding:14px;border-radius:11px;border:1px solid #30323b;background:#08090b;color:#fff;outline:none;font-size:15px}.modal-box input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,23,68,.1)}.modal-box input.error{border-color:var(--red);animation:shake .25s linear 2}
+.whatsapp{width:100%;border:0;margin-top:12px;padding:14px;border-radius:11px;background:#1fad5a;color:#fff;font-weight:900;font-size:14px;cursor:pointer}.whatsapp:hover{filter:brightness(1.08)}.secure{text-align:center;color:#6f727c;font-size:10px;margin-top:13px}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:800px){nav{display:none}.products,.benefits,.steps{grid-template-columns:1fr 1fr}.hero{min-height:720px}.stats{margin-top:45px}}
+@media(max-width:560px){.products,.benefits,.steps{grid-template-columns:1fr}.hero h1{letter-spacing:-3px}.stats{flex-direction:column}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}.banner{flex-direction:column;text-align:center}.foot{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">PAISA<span>TOP</span></a><nav><a href="#productos">Diamantes</a><a href="#beneficios">Ventajas</a><a href="#como">Cómo comprar</a></nav><a class="navcta" href="#productos">Comprar ahora</a></div></header>
+
+<section class="hero">
+<div class="orb o1"></div><div class="orb o2"></div>
+<div class="wrap hero-inner">
+<div class="eyebrow">🔥 PAISATOP · GAMING DIGITAL STORE</div>
+<h1>SUBE DE NIVEL.<br><span>COMPRA MEJOR.</span></h1>
+<p>Tu lugar para conseguir diamantes y productos digitales de forma sencilla. Elige tu paquete, realiza tu pedido y disfruta una experiencia de compra hecha para gamers.</p>
+<div class="actions"><a class="primary" href="#productos">💎 Explorar paquetes</a><a class="secondary" href="#como">Ver cómo funciona →</a></div>
+<div class="stats"><div class="stat"><strong>⚡ Rápido</strong><span>Proceso sencillo</span></div><div class="stat"><strong>🔒 Seguro</strong><span>Compra con confianza</span></div><div class="stat"><strong>💬 Atención</strong><span>Estamos para ayudarte</span></div></div>
+</div>
+</section>
+
+<section id="productos"><div class="wrap"><div class="heading"><div class="mini">Los favoritos</div><h2>Elige tus diamantes</h2><p>Paquetes populares de PAISATOP.</p></div>
+<div class="products">
+<div class="product"><div class="diamond">💎</div><h3>100 Diamantes</h3><div class="sub">Paquete inicial</div><div class="price">$3.800 <small>COP</small></div><button class="buy" onclick="select('100 Diamantes — $3.800 COP')">Comprar paquete</button></div>
+<div class="product"><div class="diamond">💎💎</div><h3>341 Diamantes</h3><div class="sub">Una opción popular</div><div class="price">$10.000 <small>COP</small></div><button class="buy" onclick="select('341 Diamantes — $10.000 COP')">Comprar paquete</button></div>
+<div class="product featured"><div class="ribbon">MÁS VENDIDO</div><div class="diamond">💎💎💎</div><h3>572 Diamantes</h3><div class="sub">El favorito de PAISATOP</div><div class="price">$17.000 <small>COP</small></div><button class="buy" onclick="select('572 Diamantes — $17.000 COP')">Comprar paquete</button></div>
+<div class="product"><div class="diamond">💎✨</div><h3>1.166 Diamantes</h3><div class="sub">Para recargar más</div><div class="price">$32.000 <small>COP</small></div><button class="buy" onclick="select('1.166 Diamantes — $32.000 COP')">Comprar paquete</button></div>
+<div class="product"><div class="diamond">💎🔥</div><h3>2.398 Diamantes</h3><div class="sub">Paquete grande</div><div class="price">$60.000 <small>COP</small></div><button class="buy" onclick="select('2.398 Diamantes — $60.000 COP')">Comprar paquete</button></div>
+<div class="product featured"><div class="ribbon">MEJOR PRECIO</div><div class="diamond">💎🚀</div><h3>6.160 Diamantes</h3><div class="sub">Para los que van en grande</div><div class="price">$150.000 <small>COP</small></div><button class="buy" onclick="select('6.160 Diamantes — $150.000 COP')">Comprar paquete</button></div>
+</div></div></section>
+
+<section id="beneficios"><div class="wrap"><div class="heading"><div class="mini">PAISATOP</div><h2>Una compra sin complicaciones</h2><p>Todo pensado para que encuentres lo que buscas.</p></div>
+<div class="benefits"><div class="benefit"><div class="ico">⚡</div><h3>Proceso rápido</h3><p>Selecciona tu paquete y ponte en contacto para completar tu pedido.</p></div><div class="benefit"><div class="ico">🛡️</div><h3>Compra con confianza</h3><p>Recibe acompañamiento durante tu compra y resuelve tus dudas fácilmente.</p></div><div class="benefit"><div class="ico">💰</div><h3>Precios competitivos</h3><p>Encuentra diferentes paquetes para elegir el que mejor se adapte a ti.</p></div></div></div></section>
+
+<section id="como"><div class="wrap"><div class="heading"><div class="mini">Fácil y directo</div><h2>¿Cómo comprar?</h2><p>En pocos pasos puedes comenzar tu pedido.</p></div>
+<div class="steps"><div class="step"><div class="num">01</div><h3>Elige tu paquete</h3><p>Busca entre nuestros paquetes y selecciona el que quieras comprar.</p></div><div class="step"><div class="num">02</div><h3>Haz tu pedido</h3><p>Pulsa “Comprar paquete” para iniciar la solicitud.</p></div><div class="step"><div class="num">03</div><h3>Completa la compra</h3><p>Te indicaremos los siguientes pasos para finalizar tu pedido.</p></div></div></div></section>
+
+<section><div class="wrap"><div class="banner"><div><h2>🔥 ¿Listo para recargar?</h2><p>Entra, elige tu paquete y comienza tu compra con PAISATOP.</p></div><a class="primary" href="#productos">Comprar ahora</a></div></section>
+
+<footer><div class="wrap foot"><div>© 2026 <strong>PAISATOP</strong>. Todos los derechos reservados.</div><div>Gaming · Digital · Confianza</div></div></footer>
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()" aria-label="Cerrar">×</button>
+    <div class="modal-icon">💎</div>
+    <div class="mini">FINALIZAR PEDIDO</div>
+    <h2>¿Cuál es tu ID de jugador?</h2>
+    <p class="modal-sub">Escribe tu ID para preparar automáticamente el mensaje de WhatsApp.</p>
+    <div class="selected" id="selectedProduct"></div>
+    <label for="playerId">ID del jugador</label>
+    <input id="playerId" type="text" inputmode="numeric" placeholder="Ej: 123456789" maxlength="30" autocomplete="off">
+    <button class="whatsapp" onclick="sendWhatsApp()">💬 Enviar pedido por WhatsApp</button>
+    <div class="secure">🔒 Tu pedido se enviará directamente al WhatsApp de PAISATOP.</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let selectedProduct='';
+function select(product){
+ selectedProduct=product;
+ document.getElementById('selectedProduct').textContent='🛒 '+product;
+ document.getElementById('playerId').value='';
+ document.getElementById('modal').classList.add('open');
+ document.getElementById('modal').setAttribute('aria-hidden','false');
+ setTimeout(()=>document.getElementById('playerId').focus(),180);
+}
+function closeModal(){
+ document.getElementById('modal').classList.remove('open');
+ document.getElementById('modal').setAttribute('aria-hidden','true');
+}
+function sendWhatsApp(){
+ const id=document.getElementById('playerId').value.trim();
+ if(!id){
+   const input=document.getElementById('playerId');
+   input.focus();
+   input.classList.add('error');
+   setTimeout(()=>input.classList.remove('error'),900);
+   return;
+ }
+ const message=`Hola PAISATOP 👋%0A%0A💎 Quiero realizar una compra.%0A🛍️ Producto: ${encodeURIComponent(selectedProduct)}%0A🆔 ID del jugador: ${encodeURIComponent(id)}%0A%0AQuedo atento/a para continuar con el pedido.`;
+ window.open(`https://wa.me/573019430203?text=${message}`,'_blank');
+ closeModal();
+}
+document.getElementById('modal').addEventListener('click',e=>{
+ if(e.target.id==='modal') closeModal();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') closeModal()});
+</script>
+</body>
+</html>
