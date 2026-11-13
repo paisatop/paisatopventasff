@@ -1,133 +1,217 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PAISATOP — Tu tienda gaming</title>
-<meta name="description" content="PAISATOP — Diamantes y productos digitales para gamers.">
+<meta name="theme-color" content="#08080b">
+<title>PAISATOP | Tienda gaming</title>
+<meta name="description" content="PAISATOP: solicita paquetes de diamantes para Free Fire y Robux para Roblox con atención directa por WhatsApp.">
+<meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--red:#ff1744;--red2:#ff3b5f;--dark:#050507;--panel:#0d0e12;--panel2:#121319;--line:#252730;--text:#f8f8fa;--muted:#9a9da8}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:Inter,Arial,sans-serif;background:#050507;color:var(--text);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 85%);z-index:-2}
-a{text-decoration:none;color:inherit}.wrap{width:min(1180px,92%);margin:auto}
-header{position:fixed;top:0;width:100%;z-index:50;background:rgba(5,5,7,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:24px;font-weight:900;letter-spacing:2px}.brand b{color:var(--red)}
-nav{display:flex;gap:30px;font-size:13px;font-weight:700;color:#c9cbd2}nav a:hover{color:#fff}
-.navcta{background:#fff;color:#09090b;padding:11px 17px;border-radius:10px;font-weight:800;font-size:13px}
-.hero{min-height:780px;padding:170px 0 100px;position:relative;display:flex;align-items:center;text-align:center;overflow:hidden}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}.o1{width:520px;height:520px;background:rgba(255,23,68,.17);top:70px;left:50%;transform:translateX(-50%)}.o2{width:240px;height:240px;background:rgba(255,23,68,.11);right:-80px;top:300px}
-.hero-inner{position:relative;width:100%}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #51202a;background:#16090d;color:#ff8297;padding:8px 13px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.5px;margin-bottom:25px}
-.hero h1{font-size:clamp(50px,8vw,94px);line-height:.92;letter-spacing:-5px;font-weight:900}.hero h1 span{color:var(--red);text-shadow:0 0 45px rgba(255,23,68,.3)}
-.hero p{max-width:690px;margin:27px auto;color:#aeb1ba;line-height:1.7;font-size:16px}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.primary{background:linear-gradient(135deg,var(--red),#c9002d);padding:15px 22px;border-radius:12px;font-weight:900;box-shadow:0 15px 45px rgba(255,23,68,.2);transition:.2s}.primary:hover{transform:translateY(-3px);box-shadow:0 20px 55px rgba(255,23,68,.3)}
-.secondary{border:1px solid var(--line);background:#101116;padding:15px 22px;border-radius:12px;font-weight:800;color:#ddd}
-.stats{margin:65px auto 0;display:flex;justify-content:center;gap:0;width:min(700px,100%);border:1px solid var(--line);border-radius:17px;background:rgba(13,14,18,.75);overflow:hidden}.stat{flex:1;padding:19px 10px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{display:block;font-size:18px}.stat span{color:var(--muted);font-size:11px;margin-top:5px;display:block}
-section{padding:85px 0}.heading{text-align:center;margin-bottom:40px}.heading .mini{color:var(--red);font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.heading h2{font-size:38px;letter-spacing:-1.5px;margin-top:8px}.heading p{color:var(--muted);font-size:14px;margin-top:9px}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.product{background:linear-gradient(145deg,#111217,#0a0b0e);border:1px solid var(--line);border-radius:20px;padding:25px;position:relative;overflow:hidden;transition:.25s}.product:hover{transform:translateY(-7px);border-color:#65202d;box-shadow:0 25px 70px rgba(0,0,0,.45)}
-.product.featured{border-color:#7a1b2c;background:radial-gradient(circle at 80% 0,rgba(255,23,68,.12),transparent 38%),linear-gradient(145deg,#141116,#0a0b0e)}
-.ribbon{position:absolute;top:16px;right:16px;background:var(--red);font-size:9px;font-weight:900;padding:7px 9px;border-radius:7px}
-.diamond{font-size:45px;margin:5px 0 16px;filter:drop-shadow(0 5px 15px rgba(70,170,255,.2))}
-.product h3{font-size:20px}.sub{color:var(--muted);font-size:12px;margin-top:5px}.price{font-size:29px;font-weight:900;margin:20px 0}.price small{font-size:11px;color:#777;font-weight:600}.buy{width:100%;border:0;background:#1a1b21;color:#fff;border:1px solid #2b2d36;padding:13px;border-radius:11px;font-weight:900;cursor:pointer;transition:.2s}.buy:hover,.featured .buy{background:linear-gradient(135deg,var(--red),#cf002f);border-color:transparent}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.benefit{background:#0c0d10;border:1px solid var(--line);padding:27px;border-radius:18px}.benefit .ico{font-size:27px}.benefit h3{font-size:16px;margin:13px 0 7px}.benefit p{font-size:13px;color:var(--muted);line-height:1.6}
-.banner{border:1px solid #5d1b28;border-radius:25px;padding:42px;background:radial-gradient(circle at 100% 50%,rgba(255,23,68,.16),transparent 40%),linear-gradient(110deg,#19070b,#0c0d10 55%);display:flex;align-items:center;justify-content:space-between;gap:30px}.banner h2{font-size:32px}.banner p{color:#aaa;margin-top:8px;font-size:13px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:25px;border-radius:18px;background:#0d0e12;border:1px solid var(--line)}.num{width:34px;height:34px;border-radius:10px;background:#211016;color:#ff5a74;display:grid;place-items:center;font-weight:900;margin-bottom:15px}.step h3{font-size:15px}.step p{color:var(--muted);font-size:12px;line-height:1.6;margin-top:7px}
-footer{border-top:1px solid var(--line);padding:34px 0;color:#6f727c;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px}.foot strong{color:#ddd}
-.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,25px);background:#17181d;border:1px solid #373943;border-radius:13px;padding:14px 18px;font-size:13px;font-weight:800;opacity:0;transition:.25s;z-index:100;box-shadow:0 15px 45px #000}.toast.show{opacity:1;transform:translate(-50%,0)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.25s;z-index:90}.modal.open{opacity:1;visibility:visible}
-.modal-box{width:min(450px,100%);background:linear-gradient(145deg,#17181e,#0b0c0f);border:1px solid #3a2027;border-radius:24px;padding:30px;position:relative;box-shadow:0 30px 100px rgba(0,0,0,.65);transform:translateY(15px);transition:.25s}.modal.open .modal-box{transform:translateY(0)}
-.close{position:absolute;right:15px;top:12px;border:0;background:#202127;color:#aaa;width:34px;height:34px;border-radius:10px;font-size:24px;cursor:pointer}.close:hover{color:#fff}
-.modal-icon{font-size:42px;margin-bottom:10px}.modal-box .mini{font-size:10px;font-weight:900;color:var(--red);letter-spacing:1.5px}.modal-box h2{font-size:25px;margin-top:7px}.modal-sub{color:var(--muted);font-size:13px;line-height:1.5;margin:8px 0 18px}.selected{background:#211015;border:1px solid #55202b;color:#ff9aaa;border-radius:11px;padding:12px;font-size:12px;font-weight:800;margin-bottom:18px}
-.modal-box label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}.modal-box input{width:100%;padding:14px;border-radius:11px;border:1px solid #30323b;background:#08090b;color:#fff;outline:none;font-size:15px}.modal-box input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,23,68,.1)}.modal-box input.error{border-color:var(--red);animation:shake .25s linear 2}
-.whatsapp{width:100%;border:0;margin-top:12px;padding:14px;border-radius:11px;background:#1fad5a;color:#fff;font-weight:900;font-size:14px;cursor:pointer}.whatsapp:hover{filter:brightness(1.08)}.secure{text-align:center;color:#6f727c;font-size:10px;margin-top:13px}
-@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@media(max-width:800px){nav{display:none}.products,.benefits,.steps{grid-template-columns:1fr 1fr}.hero{min-height:720px}.stats{margin-top:45px}}
-@media(max-width:560px){.products,.benefits,.steps{grid-template-columns:1fr}.hero h1{letter-spacing:-3px}.stats{flex-direction:column}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}.banner{flex-direction:column;text-align:center}.foot{flex-direction:column;text-align:center}}
+:root{--bg:#08080b;--panel:#111116;--line:#292930;--text:#f7f7fa;--muted:#a3a3ad;--red:#f20d45;--red2:#bd0734}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 7%,#350916 0,transparent 38%),linear-gradient(90deg,#ffffff07 1px,transparent 1px),linear-gradient(#ffffff07 1px,transparent 1px);background-size:auto,56px 56px,56px 56px}
+.wrap{width:min(1120px,92%);margin:auto}header{height:74px;position:sticky;top:0;z-index:5;background:#08080bf0;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:900;letter-spacing:2px}.brand span{color:var(--red)}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softGlow{0%,100%{box-shadow:0 0 0 1px #d9b65d22,0 10px 28px #0005}50%{box-shadow:0 0 0 1px #f4d27a66,0 12px 34px #d9a44122}}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;border:0;border-radius:12px;padding:14px 20px;font:800 14px Inter;cursor:pointer;transition:.2s}
+.btn-light{background:#fff;color:#101014}.btn-red{background:linear-gradient(120deg,var(--red),var(--red2));color:#fff;box-shadow:0 12px 32px #f20d4533}.btn-dark{background:#1b1b22;color:#fff;border:1px solid var(--line)}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.hero{text-align:center;padding:68px 0 38px;animation:riseIn .75s ease both}.eyebrow{display:inline-block;border:1px solid #642039;background:#210b14;color:#ff8ba9;padding:9px 14px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:1px}
+h1{font-size:clamp(40px,7vw,68px);line-height:1;letter-spacing:-3px;margin:22px 0 15px;font-weight:900}h1 span{color:var(--red)}.hero p{max-width:690px;margin:0 auto;color:#b4b4bd;line-height:1.75;font-size:15px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:17px;background:#0e0e13;overflow:hidden;margin:0 auto 55px;animation:riseIn .8s .12s ease both}.trust div{text-align:center;padding:16px 8px;border-right:1px solid var(--line)}.trust div:last-child{border:0}.trust b{display:block;font-size:14px}.trust small{color:var(--muted);display:block;margin-top:5px;font-size:11px}
+.section-head{text-align:center;margin-bottom:25px}.kicker{color:var(--red);font-size:11px;font-weight:900;letter-spacing:2px}.section-head h2{font-size:clamp(29px,5vw,42px);margin:9px 0}.section-head p{color:var(--muted);margin:0;font-size:14px}
+.tabs{display:flex;justify-content:center;gap:10px;margin:0 auto 25px}.tab{min-width:150px;padding:13px 20px;border-radius:12px;background:#121218;border:1px solid var(--line);color:#bdbdc6;font:800 14px Inter;cursor:pointer}.tab.active{background:linear-gradient(120deg,#f20d45,#bd0734);border-color:transparent;color:white;box-shadow:0 8px 25px #f20d4528}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding-bottom:65px;perspective:900px}
+.card{position:relative;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#141419,#0e0e12);min-height:235px;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden}
+.card.featured{border-color:#702039;background:radial-gradient(ellipse at 90% 0,#3a101e,transparent 60%),linear-gradient(145deg,#19151a,#101014)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;width:100%;min-height:50px}.gem{font-size:34px}.tag{background:var(--red);color:#fff;border-radius:7px;padding:7px 9px;font-size:9px;font-weight:900}
+.card h3{font-size:19px;margin:8px 0 5px}.detail{color:var(--muted);font-size:12px}.price{font-size:28px;font-weight:900;margin:18px 0 15px;letter-spacing:-1px}.price small{font-size:10px;color:var(--muted);letter-spacing:0}.card .btn{width:100%;margin-top:auto}
+.robux-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.robux-card{position:relative;min-height:105px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;animation:riseIn .48s ease both}
+.robux-card:hover{transform:translateY(-5px);border-color:#b8944b;box-shadow:0 14px 30px #0008,0 0 0 1px #d9b65d22}
+.robux-card.best-seller{border-color:#a9853e;background:radial-gradient(ellipse at 100% 0,#4a3718aa,transparent 58%),linear-gradient(110deg,#14130f,#202024);animation:riseIn .48s ease both,softGlow 3.8s 1s ease-in-out infinite}
+.robux-card.best-seller:before{content:"MÁS VENDIDO";position:absolute;top:8px;right:9px;padding:4px 7px;border-radius:6px;background:linear-gradient(110deg,#f6d98c,#b88932);color:#17130a;font-size:8px;font-weight:900;letter-spacing:.45px}
+.robux-card.best-seller .robux-price{color:#f6d98c}
+.robux-card.best-seller .btn{background:linear-gradient(110deg,#d9b65d,#a87927);color:#17130a;border-color:#e6c879}
+.robux-card.best-seller .robux-name{padding-right:70px}
+.robux-card{padding:13px 14px;display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;border-radius:14px;background:linear-gradient(110deg,#101014,#202024);border:1px solid #3a3a42}
+.robux-icon{grid-row:1/3;width:38px;height:38px;display:grid;place-items:center;filter:drop-shadow(0 3px 5px #d99a2a66)}.robux-coin{width:36px;height:36px;display:block}
+.robux-name{font-weight:900;font-size:16px;align-self:end}.robux-unit{font-size:10px;color:#aaa;letter-spacing:.6px;font-weight:700;align-self:start}.robux-price{grid-column:2;text-align:right;color:#cce4f5;font-size:12px;font-weight:900;margin-top:5px}.robux-card .btn{grid-column:1/3;margin-top:10px;padding:10px;font-size:12px;transition:transform .2s ease,filter .2s ease}.robux-card .btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.info{border:1px solid var(--line);border-radius:17px;padding:22px;background:#101014;margin-bottom:60px}.info h3{margin:0 0 10px}.info p{color:var(--muted);line-height:1.7;margin:0;font-size:13px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:12px;text-align:center}
+.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.open{display:flex}.dialog{width:min(490px,100%);max-height:92vh;overflow:auto;background:#131318;border:1px solid #393941;border-radius:21px;padding:23px;box-shadow:0 25px 90px #000b}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.dialog h2{margin:0;font-size:22px}.close{background:#25252d;color:white;border:0;border-radius:9px;width:36px;height:36px;font-size:22px;cursor:pointer}.chosen{color:#ff8ba9;background:#2a0d18;border:1px solid #612039;padding:12px;border-radius:11px;margin:14px 0;font-weight:800}
+label{display:block;font-size:12px;font-weight:700;margin:14px 0 7px}input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #393941;background:#0b0b10;color:#fff;font:500 14px Inter;outline:none}input:focus,select:focus{border-color:var(--red)}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}.dialog .btn{width:100%;margin-top:18px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{padding:16px;min-height:225px}.card h3{font-size:16px}.price{font-size:25px}.hero{padding:58px 0 32px}.trust{margin-bottom:45px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.card{padding:13px}.card h3{font-size:14px}.price{font-size:21px}.brand{font-size:21px}.trust b{font-size:12px}.trust small{font-size:10px}.tab{min-width:0;flex:1;padding:12px 9px;font-size:13px}.robux-card{padding:11px 10px;grid-template-columns:34px 1fr;min-height:94px}.robux-icon{font-size:24px}.robux-name{font-size:14px}.robux-price{font-size:11px}}
+
+/* Bordes neón laterales: permanecen fijos mientras se desplaza la página. */
+.edge-glow{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.edge-glow:before,.edge-glow:after{content:"";position:absolute;top:0;bottom:0;width:3px;opacity:.82;background:linear-gradient(180deg,transparent 0%,#ff174f 12%,#ff4b86 32%,#a855f7 55%,#ff4bba 76%,#ff174f 90%,transparent 100%);background-size:100% 220%;animation:edgeFlow 7s linear infinite,edgePulse 3s ease-in-out infinite;box-shadow:0 0 7px #ff174f,0 0 17px #ff174f99,0 0 30px #a855f766}
+.edge-glow:before{left:0}.edge-glow:after{right:0;animation-delay:-1.6s,-.9s}
+@keyframes edgeFlow{from{background-position:0 0}to{background-position:0 220%}}
+@keyframes edgePulse{0%,100%{opacity:.42;filter:hue-rotate(0deg)}50%{opacity:1;filter:hue-rotate(38deg)}}
+.card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);border-color:#7d2944;box-shadow:0 14px 30px #0008,0 0 18px #f20d451c}
+@media(max-width:600px){.edge-glow:before,.edge-glow:after{width:2px;box-shadow:0 0 5px #ff174f,0 0 11px #ff174f99,0 0 19px #a855f766}}
+@media(prefers-reduced-motion:reduce){.edge-glow:before,.edge-glow:after{animation:none;opacity:.72}}
+
+
+/* PAISATOP — acabado premium */
+:root{--red:#ff174f;--red2:#b90839;--gold:#e6bd67;--muted:#a9a9b5}
+body{background:radial-gradient(ellipse at 50% -12%,#471022 0,transparent 42%),#08080b}
+header{border-bottom:1px solid #ffffff18;box-shadow:0 8px 30px #0005}
+nav{gap:18px}.brand{display:flex;align-items:center;gap:10px;text-shadow:0 0 24px #f20d4540}
+.brand:before{content:"P";width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#ff315f,#a90032);color:#fff;font-size:19px;box-shadow:0 0 22px #f20d4560;letter-spacing:0}
+.nav-links{display:flex;align-items:center;gap:20px}.nav-links a{color:#c8c8d0;text-decoration:none;font-size:12px;font-weight:800;transition:color .2s}.nav-links a:hover{color:#fff}
+.hero{position:relative;padding:86px 0 46px}.hero:before{content:"";position:absolute;width:min(560px,90vw);height:260px;left:50%;top:30px;transform:translateX(-50%);background:radial-gradient(ellipse,#f20d4520,transparent 68%);filter:blur(12px);pointer-events:none;z-index:-1}
+.hero h1{font-size:clamp(46px,8vw,82px);letter-spacing:-4px;text-shadow:0 8px 42px #0008}.hero h1 span{background:linear-gradient(100deg,#ff315f,#ff7897 48%,#d70c48);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(14px,2vw,16px)}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}.hero-actions .btn{min-width:165px}.hero-note{margin-top:15px;color:#777783;font-size:11px}
+.trust{box-shadow:0 18px 55px #0005}.trust div{position:relative}.trust b{font-size:13px}.trust small{font-size:11px}
+.section-head{margin-bottom:28px}.section-head h2{letter-spacing:-1.2px}.tabs{max-width:420px}.tab{transition:.22s}.tab:hover{border-color:#8d2948;transform:translateY(-2px)}
+.card,.robux-card{box-shadow:0 12px 30px #0003;backdrop-filter:blur(8px)}.card:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(130deg,#ffffff0b,transparent 35%);opacity:.65}.card .btn,.robux-card .btn{position:relative;z-index:1}
+.info{box-shadow:0 16px 45px #0004}.info h3{letter-spacing:-.3px}
+footer{background:#08080b}
+.dialog{box-shadow:0 25px 100px #000d,0 0 35px #f20d4515}
+.total-preview{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:13px 14px;border:1px solid #652039;border-radius:12px;background:linear-gradient(110deg,#270d18,#151117)}.total-preview span{font-size:11px;color:#c8aab4;font-weight:800;letter-spacing:.5px}.total-preview strong{font-size:19px;color:#ff8ba9}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:-24px 0 58px}.step{padding:17px;border:1px solid #292930;border-radius:15px;background:linear-gradient(145deg,#141419,#0e0e12)}.step b{display:block;font-size:12px;margin:8px 0 5px}.step p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}.step .num{width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:#2b0d18;color:#ff7897;font-size:12px;font-weight:900}
+@media(max-width:650px){.nav-links{display:none}.hero{padding:66px 0 38px}.hero h1{letter-spacing:-2.8px}.steps{grid-template-columns:1fr;margin:-8px 0 42px}.step{display:grid;grid-template-columns:30px 1fr;column-gap:10px}.step .num{grid-row:1/3}.step b{margin:0 0 4px}}
+
+
+.locale-tools{display:flex;align-items:center;gap:10px;margin-left:auto;margin-right:12px;padding:7px 9px;border:1px solid #34313a;border-radius:14px;background:linear-gradient(135deg,#17151b,#0d0d12);box-shadow:0 8px 24px #0005,inset 0 1px #ffffff0a}
+.locale-tools select{width:auto;min-width:130px;max-width:190px;padding:10px 30px 10px 11px;font-size:11px;font-weight:750;border-radius:10px;background:#101016;border-color:#41404a;cursor:pointer}
+.locale-tools select:focus{border-color:#f20d45;box-shadow:0 0 0 3px #f20d4522}
+.locale-tools label{margin:0;font-size:9px;color:#aaa2ae;letter-spacing:1px;font-weight:900}
+.locale-item{display:flex;flex-direction:column;gap:5px;min-width:0}
+.price-note{color:#92929d;font-size:10px;line-height:1.5;margin:-4px 0 12px}
+@media(max-width:760px){nav.wrap{gap:8px;flex-wrap:wrap;padding:10px 0;height:auto;min-height:74px}.locale-tools{order:3;width:100%;margin:0;justify-content:stretch;gap:8px}.locale-item{flex:1;min-width:0}.locale-tools select{width:100%;max-width:none;min-width:0;font-size:10px;padding:10px 5px}.nav-links{display:none}header{height:auto;min-height:74px}}
+@media(max-width:380px){.locale-tools{padding:6px}.locale-tools select{font-size:9px}.brand{font-size:19px}}
+
+.support-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 auto 34px;padding:25px 27px;border:1px solid #552238;border-radius:20px;background:radial-gradient(ellipse at 0 0,#6d153022,transparent 55%),linear-gradient(120deg,#171219,#101015);box-shadow:0 18px 48px #0006,0 0 24px #f20d4510}
+.support-copy{max-width:650px}.support-kicker{font-size:9px;font-weight:900;letter-spacing:1.7px;color:#ff7897}.support-panel h2{font-size:clamp(19px,3vw,25px);letter-spacing:-.7px;margin:8px 0}.support-panel p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}.btn-support{flex-shrink:0;background:linear-gradient(115deg,#20c96b,#119b50);color:#fff;box-shadow:0 10px 28px #17b65a33;border:1px solid #54e58c55}.btn-support:hover{filter:brightness(1.08);transform:translateY(-2px)}
+@media(max-width:650px){.support-panel{align-items:stretch;flex-direction:column;padding:21px;margin-bottom:26px}.btn-support{width:100%;min-height:48px}}
+
+
+/* Sección de próximos juegos */
+.coming-soon{padding:8px 0 62px}
+.coming-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:22px}
+.coming-card{min-height:112px;display:flex;align-items:center;gap:13px;padding:17px;border:1px solid #38303a;border-radius:16px;background:radial-gradient(ellipse at 100% 0,#5b163022,transparent 65%),linear-gradient(145deg,#17151b,#101014);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.coming-card:hover{transform:translateY(-4px);border-color:#a43b60;box-shadow:0 12px 28px #0007,0 0 18px #f20d4518}
+.coming-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:13px;background:#ffffff0b;border:1px solid #ffffff13;font-size:23px}
+.coming-card h3{font-size:14px;line-height:1.3;margin:0 0 8px}
+.coming-status{display:inline-block;color:#ff9ab4;font-size:8px;font-weight:900;letter-spacing:1px;border:1px solid #7c2945;background:#350e1d;padding:5px 7px;border-radius:6px}
+.coming-footnote{text-align:center;color:var(--muted);font-size:11px;line-height:1.6;margin:16px 0 0}
+@media(max-width:760px){.coming-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.coming-card{min-height:96px;padding:13px}}
+@media(max-width:390px){.coming-card{gap:9px;padding:11px}.coming-card h3{font-size:12px}.coming-icon{width:37px;height:37px;flex-basis:37px;font-size:20px}}
+
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#">PAISA<span>TOP</span></a><nav><a href="#productos">Diamantes</a><a href="#beneficios">Ventajas</a><a href="#como">Cómo comprar</a></nav><a class="navcta" href="#productos">Comprar ahora</a></div></header>
-
-<section class="hero">
-<div class="orb o1"></div><div class="orb o2"></div>
-<div class="wrap hero-inner">
-<div class="eyebrow">🔥 PAISATOP · GAMING DIGITAL STORE</div>
-<h1>SUBE DE NIVEL.<br><span>COMPRA MEJOR.</span></h1>
-<p>Tu lugar para conseguir diamantes y productos digitales de forma sencilla. Elige tu paquete, realiza tu pedido y disfruta una experiencia de compra hecha para gamers.</p>
-<div class="actions"><a class="primary" href="#productos">💎 Explorar paquetes</a><a class="secondary" href="#como">Ver cómo funciona →</a></div>
-<div class="stats"><div class="stat"><strong>⚡ Rápido</strong><span>Proceso sencillo</span></div><div class="stat"><strong>🔒 Seguro</strong><span>Compra con confianza</span></div><div class="stat"><strong>💬 Atención</strong><span>Estamos para ayudarte</span></div></div>
+<div class="edge-glow" aria-hidden="true"></div>
+<header><nav class="wrap"><div class="brand">PAISA<span>TOP</span></div><div class="nav-links"><a href="#tienda" id="navStore">TIENDA</a><a href="#como-comprar" id="navHow">CÓMO COMPRAR</a><a href="#ayuda" id="navHelp">AYUDA</a></div><div class="locale-tools"><div class="locale-item"><label for="countrySelect" id="countryLabel">PAÍS</label><select id="countrySelect" aria-label="Seleccionar país"><option value="CO">🇨🇴 Colombia · COP</option><option value="US">🇺🇸 Estados Unidos · USD</option><option value="VE">🇻🇪 Venezuela · VES</option><option value="MX">🇲🇽 México · MXN</option><option value="BR">🇧🇷 Brasil · BRL</option><option value="AR">🇦🇷 Argentina · ARS</option><option value="CL">🇨🇱 Chile · CLP</option><option value="PE">🇵🇪 Perú · PEN</option><option value="EC">🇪🇨 Ecuador · USD</option><option value="ES">🇪🇸 España · EUR</option><option value="CA">🇨🇦 Canadá · CAD</option><option value="GB">🇬🇧 Reino Unido · GBP</option></select></div><div class="locale-item"><label for="languageSelect" id="languageLabel">IDIOMA</label><select id="languageSelect" aria-label="Select language"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option></select></div></div><a class="btn btn-light" href="#tienda" id="navBuy">Comprar ahora ↗</a></nav></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">✦ PAISATOP · GAMING DIGITAL STORE</div><h1 id="heroTitle">SUBE DE NIVEL.<br><span>JUEGA EN GRANDE.</span></h1><p id="heroText">Tu próxima recarga empieza aquí. Explora paquetes de Free Fire y Roblox, elige el que necesitas y solicita tu pedido con atención directa por WhatsApp.</p><div class="hero-actions"><a class="btn btn-red" href="#tienda" id="heroExplore">Explorar paquetes ↗</a><a class="btn btn-dark" href="#como-comprar" id="heroHow">Cómo comprar</a></div><div class="hero-note" id="heroNote">PEDIDO FÁCIL · PRECIOS VISIBLES · ATENCIÓN PERSONALIZADA</div></section>
+<section class="trust"><div><b id="trustOne">⚡ Pedido sencillo</b><small id="trustOneSub">Elige tu paquete en segundos</small></div><div><b id="trustTwo">💬 WhatsApp directo</b><small id="trustTwoSub">Confirmación personalizada</small></div><div><b id="trustThree">🎮 Dos mundos</b><small id="trustThreeSub">Free Fire y Roblox</small></div></section>
+<section id="tienda"><div class="section-head"><div class="kicker" id="storeKicker">TIENDA ONLINE</div><h2 id="storeTitle">Explora nuestros productos</h2><p id="storeIntro">Escoge una categoría para ver sus paquetes.</p></div>
+<div class="tabs" role="tablist" aria-label="Categorías"><button class="tab active" id="ffTab" type="button" role="tab" aria-selected="true">💎 Free Fire</button><button class="tab" id="rbTab" type="button" role="tab" aria-selected="false">🎮 Roblox</button></div>
+<div class="info" id="robloxNotice" hidden style="margin:0 0 18px;border-color:#72551e;background:linear-gradient(120deg,#211a0c,#121116)">
+<h3 style="color:#f4c65e">⚠️ Importante sobre las recargas de Robux</h3>
+<p>Los Robux se entregan mediante <strong>Game Pass dentro de Roblox</strong>. Este proceso puede tardar más que una recarga normal y requiere algunos pasos dentro del juego. No te preocupes: después de enviar tu pedido, PAISATOP te explicará el procedimiento y te guiará paso a paso por WhatsApp. El tiempo de entrega dependerá de que se completen esos pasos.</p>
 </div>
+<div class="price-note" id="currencyNote">Precios convertidos como referencia. El total final se confirma por WhatsApp.</div><div class="grid" id="packageGrid"></div></section>
+<section class="coming-soon" id="comingSoon" aria-labelledby="comingTitle">
+<div class="section-head"><div class="kicker" id="comingKicker">NUEVOS UNIVERSOS EN CAMINO</div><h2 id="comingTitle">Más juegos, próximamente</h2><p id="comingText">Estamos preparando nuevas opciones para que encuentres tus juegos favoritos en PAISATOP.</p></div>
+<div class="coming-grid">
+<article class="coming-card"><span class="coming-icon">⭐</span><div><h3>Brawl Stars</h3><span class="coming-status" id="comingStatus1">PRÓXIMAMENTE</span></div></article>
+<article class="coming-card"><span class="coming-icon">🎯</span><div><h3>Call of Duty: Mobile</h3><span class="coming-status" id="comingStatus2">PRÓXIMAMENTE</span></div></article>
+<article class="coming-card"><span class="coming-icon">⚔️</span><div><h3>Mobile Legends</h3><span class="coming-status" id="comingStatus3">PRÓXIMAMENTE</span></div></article>
+<article class="coming-card"><span class="coming-icon">🚌</span><div><h3>Fortnite</h3><span class="coming-status" id="comingStatus4">PRÓXIMAMENTE</span></div></article>
+</div><p class="coming-footnote" id="comingFootnote">Estos juegos todavía no están disponibles para comprar. Anunciaremos novedades cuando se habiliten.</p>
 </section>
-
-<section id="productos"><div class="wrap"><div class="heading"><div class="mini">Los favoritos</div><h2>Elige tus diamantes</h2><p>Paquetes populares de PAISATOP.</p></div>
-<div class="products">
-<div class="product"><div class="diamond">💎</div><h3>100 Diamantes</h3><div class="sub">Paquete inicial</div><div class="price">$3.800 <small>COP</small></div><button class="buy" onclick="select('100 Diamantes — $3.800 COP')">Comprar paquete</button></div>
-<div class="product"><div class="diamond">💎💎</div><h3>341 Diamantes</h3><div class="sub">Una opción popular</div><div class="price">$10.000 <small>COP</small></div><button class="buy" onclick="select('341 Diamantes — $10.000 COP')">Comprar paquete</button></div>
-<div class="product featured"><div class="ribbon">MÁS VENDIDO</div><div class="diamond">💎💎💎</div><h3>572 Diamantes</h3><div class="sub">El favorito de PAISATOP</div><div class="price">$17.000 <small>COP</small></div><button class="buy" onclick="select('572 Diamantes — $17.000 COP')">Comprar paquete</button></div>
-<div class="product"><div class="diamond">💎✨</div><h3>1.166 Diamantes</h3><div class="sub">Para recargar más</div><div class="price">$32.000 <small>COP</small></div><button class="buy" onclick="select('1.166 Diamantes — $32.000 COP')">Comprar paquete</button></div>
-<div class="product"><div class="diamond">💎🔥</div><h3>2.398 Diamantes</h3><div class="sub">Paquete grande</div><div class="price">$60.000 <small>COP</small></div><button class="buy" onclick="select('2.398 Diamantes — $60.000 COP')">Comprar paquete</button></div>
-<div class="product featured"><div class="ribbon">MEJOR PRECIO</div><div class="diamond">💎🚀</div><h3>6.160 Diamantes</h3><div class="sub">Para los que van en grande</div><div class="price">$150.000 <small>COP</small></div><button class="buy" onclick="select('6.160 Diamantes — $150.000 COP')">Comprar paquete</button></div>
-</div></div></section>
-
-<section id="beneficios"><div class="wrap"><div class="heading"><div class="mini">PAISATOP</div><h2>Una compra sin complicaciones</h2><p>Todo pensado para que encuentres lo que buscas.</p></div>
-<div class="benefits"><div class="benefit"><div class="ico">⚡</div><h3>Proceso rápido</h3><p>Selecciona tu paquete y ponte en contacto para completar tu pedido.</p></div><div class="benefit"><div class="ico">🛡️</div><h3>Compra con confianza</h3><p>Recibe acompañamiento durante tu compra y resuelve tus dudas fácilmente.</p></div><div class="benefit"><div class="ico">💰</div><h3>Precios competitivos</h3><p>Encuentra diferentes paquetes para elegir el que mejor se adapte a ti.</p></div></div></div></section>
-
-<section id="como"><div class="wrap"><div class="heading"><div class="mini">Fácil y directo</div><h2>¿Cómo comprar?</h2><p>En pocos pasos puedes comenzar tu pedido.</p></div>
-<div class="steps"><div class="step"><div class="num">01</div><h3>Elige tu paquete</h3><p>Busca entre nuestros paquetes y selecciona el que quieras comprar.</p></div><div class="step"><div class="num">02</div><h3>Haz tu pedido</h3><p>Pulsa “Comprar paquete” para iniciar la solicitud.</p></div><div class="step"><div class="num">03</div><h3>Completa la compra</h3><p>Te indicaremos los siguientes pasos para finalizar tu pedido.</p></div></div></div></section>
-
-<section><div class="wrap"><div class="banner"><div><h2>🔥 ¿Listo para recargar?</h2><p>Entra, elige tu paquete y comienza tu compra con PAISATOP.</p></div><a class="primary" href="#productos">Comprar ahora</a></div></section>
-
-<footer><div class="wrap foot"><div>© 2026 <strong>PAISATOP</strong>. Todos los derechos reservados.</div><div>Gaming · Digital · Confianza</div></div></footer>
-<div class="modal" id="modal" aria-hidden="true">
-  <div class="modal-box">
-    <button class="close" onclick="closeModal()" aria-label="Cerrar">×</button>
-    <div class="modal-icon">💎</div>
-    <div class="mini">FINALIZAR PEDIDO</div>
-    <h2>¿Cuál es tu ID de jugador?</h2>
-    <p class="modal-sub">Escribe tu ID para preparar automáticamente el mensaje de WhatsApp.</p>
-    <div class="selected" id="selectedProduct"></div>
-    <label for="playerId">ID del jugador</label>
-    <input id="playerId" type="text" inputmode="numeric" placeholder="Ej: 123456789" maxlength="30" autocomplete="off">
-    <button class="whatsapp" onclick="sendWhatsApp()">💬 Enviar pedido por WhatsApp</button>
-    <div class="secure">🔒 Tu pedido se enviará directamente al WhatsApp de PAISATOP.</div>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
+<section class="steps" id="como-comprar" aria-label="Cómo comprar"><article class="step"><span class="num">01</span><b id="stepOneTitle">Elige tu paquete</b><p id="stepOneText">Selecciona Free Fire o Roblox y encuentra la opción que buscas.</p></article><article class="step"><span class="num">02</span><b id="stepTwoTitle">Completa tus datos</b><p id="stepTwoText">Indica tu ID o usuario, la cantidad y el medio de pago.</p></article><article class="step"><span class="num">03</span><b id="stepThreeTitle">Confirma por WhatsApp</b><p id="stepThreeText">Envía el resumen y espera la confirmación antes de pagar.</p></article></section>
+<section class="info" id="ayuda"><h3 id="helpTitle">Atención clara, de principio a fin</h3><p id="helpText">Selecciona un producto, escribe tu ID de jugador o usuario, indica cuántos paquetes quieres y elige Nequi o PayPal. WhatsApp abrirá un mensaje con el resumen. El pedido y el pago se confirman directamente con PAISATOP; no envíes dinero antes de recibir la confirmación. Para Roblox, la entrega se coordina mediante Game Pass y PAISATOP te orientará por WhatsApp.</p></section>
+<section class="support-panel wrap" id="soporte" aria-labelledby="supportTitle">
+<div class="support-copy"><span class="support-kicker" id="supportKicker">¿NECESITAS UNA MANO?</span><h2 id="supportTitle">¿No sabes cómo comprar o tienes un problema?</h2><p id="supportText">Estamos aquí para ayudarte. Cuéntanos si necesitas ayuda con un pedido, con el pago o para aprender a usar la página.</p></div>
+<button class="btn btn-support" id="supportButton" type="button"><span aria-hidden="true">💬</span><span id="supportButtonText">Hablar con soporte por WhatsApp</span><span aria-hidden="true">↗</span></button>
+</section>
+<footer><div class="wrap">© <span id="year"></span> PAISATOP · Atención por WhatsApp</div></footer>
+<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog">
+<div class="dialog-head"><h2 id="modalTitle">Completa tu pedido</h2><button class="close" id="closeModal" aria-label="Cerrar">×</button></div><div class="chosen" id="chosenPackage"></div>
+<form id="orderForm"><label id="playerLabel" for="playerId">ID de jugador de Free Fire</label><input id="playerId" name="playerId" autocomplete="off" placeholder="Escribe tu ID" required maxlength="40">
+<label for="quantity" id="quantityLabel">¿Cuántos paquetes quieres?</label><input id="quantity" name="quantity" type="number" min="1" max="50" value="1" required><div class="total-preview"><span id="totalLabel">TOTAL ESTIMADO</span><strong id="totalPreview">$0 COP</strong></div>
+<label for="payment" id="paymentLabel">Medio de pago</label><select id="payment" name="payment" required><option value="">Selecciona un medio de pago</option><option>Nequi</option><option>PayPal</option></select>
+<p class="hint" id="orderHint">Se abrirá WhatsApp con tu pedido. Allí confirmaremos disponibilidad y te enviaremos las instrucciones de pago. No es un cobro automático.</p><button class="btn btn-red" id="submitOrder" type="submit">Enviar pedido por WhatsApp ↗</button></form>
+</div></div>
 <script>
-let selectedProduct='';
-function select(product){
- selectedProduct=product;
- document.getElementById('selectedProduct').textContent='🛒 '+product;
- document.getElementById('playerId').value='';
- document.getElementById('modal').classList.add('open');
- document.getElementById('modal').setAttribute('aria-hidden','false');
- setTimeout(()=>document.getElementById('playerId').focus(),180);
-}
-function closeModal(){
- document.getElementById('modal').classList.remove('open');
- document.getElementById('modal').setAttribute('aria-hidden','true');
-}
-function sendWhatsApp(){
- const id=document.getElementById('playerId').value.trim();
- if(!id){
-   const input=document.getElementById('playerId');
-   input.focus();
-   input.classList.add('error');
-   setTimeout(()=>input.classList.remove('error'),900);
-   return;
- }
- const message=`Hola PAISATOP 👋%0A%0A💎 Quiero realizar una compra.%0A🛍️ Producto: ${encodeURIComponent(selectedProduct)}%0A🆔 ID del jugador: ${encodeURIComponent(id)}%0A%0AQuedo atento/a para continuar con el pedido.`;
- window.open(`https://wa.me/573019430203?text=${message}`,'_blank');
- closeModal();
-}
-document.getElementById('modal').addEventListener('click',e=>{
- if(e.target.id==='modal') closeModal();
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape') closeModal()});
+const WHATSAPP_NUMBER="573019430203";
+const catalogs={
+freefire:{label:"Free Fire",idLabel:"ID de jugador de Free Fire",items:[
+{name:"100 Diamantes",detail:"Paquete inicial",price:3800,icon:"💎"},{name:"341 Diamantes",detail:"Una opción popular",price:10000,icon:"💎💎"},{name:"572 Diamantes",detail:"El favorito de PAISATOP",price:17000,icon:"💎💎💎",tag:"MÁS VENDIDO"},{name:"1.166 Diamantes",detail:"Para recargar más",price:32000,icon:"💎✨"},{name:"2.398 Diamantes",detail:"Paquete grande",price:60000,icon:"💎🔥"},{name:"6.160 Diamantes",detail:"Para los que van en grande",price:150000,icon:"💎🚀",tag:"MEJOR PRECIO"}]},
+roblox:{label:"Roblox",idLabel:"Usuario de Roblox",items:[
+{amount:150,name:"150 Robux",detail:"Paquete Roblox",price:4500,icon:"robux"},
+{amount:200,name:"200 Robux",detail:"Paquete Roblox",price:5500,icon:"robux",bestSeller:true},
+{amount:300,name:"300 Robux",detail:"Paquete Roblox",price:8000,icon:"robux"},
+{amount:400,name:"400 Robux",detail:"Paquete Roblox",price:11000,icon:"robux"},
+{amount:500,name:"500 Robux",detail:"Paquete Roblox",price:14000,icon:"robux",bestSeller:true},
+{amount:1000,name:"1.000 Robux",detail:"Paquete Roblox",price:27000,icon:"robux"},
+{amount:1500,name:"1.500 Robux",detail:"Paquete Roblox",price:42000,icon:"robux"},
+{amount:2000,name:"2.000 Robux",detail:"Paquete Roblox",price:55000,icon:"robux"},
+{amount:2500,name:"2.500 Robux",detail:"Paquete Roblox",price:70000,icon:"robux"},
+{amount:3000,name:"3.000 Robux",detail:"Paquete Roblox",price:90000,icon:"robux"},
+{amount:3500,name:"3.500 Robux",detail:"Paquete Roblox",price:100000,icon:"robux"},
+{amount:4000,name:"4.000 Robux",detail:"Paquete Roblox",price:120000,icon:"robux"},
+{amount:4500,name:"4.500 Robux",detail:"Paquete Roblox",price:130000,icon:"robux"},
+{amount:5000,name:"5.000 Robux",detail:"Paquete Roblox",price:150000,icon:"robux"},
+{amount:10000,name:"10.000 Robux",detail:"Paquete Roblox",price:300000,icon:"robux"},
+{amount:100000,name:"100.000 Robux",detail:"Paquete premium",price:3300000,icon:"robux"}
+]}
+};
+let activeCategory="freefire",selectedProduct=null;
+const countrySelect=document.getElementById("countrySelect"),languageSelect=document.getElementById("languageSelect");
+// Tasas orientativas frente al COP. Se usan solo para mostrar equivalencias; el total final se confirma por WhatsApp.
+const COUNTRIES={CO:{currency:"COP",rate:1,locale:"es-CO",lang:"es"},US:{currency:"USD",rate:3301.91,locale:"en-US",lang:"en"},VE:{currency:"VES",rate:3.67,locale:"es-VE",lang:"es"},MX:{currency:"MXN",rate:177.71,locale:"es-MX",lang:"es"},BR:{currency:"BRL",rate:591.45,locale:"pt-BR",lang:"pt"},AR:{currency:"ARS",rate:2.14,locale:"es-AR",lang:"es"},CL:{currency:"CLP",rate:3.36,locale:"es-CL",lang:"es"},PE:{currency:"PEN",rate:965.32,locale:"es-PE",lang:"es"},EC:{currency:"USD",rate:3301.91,locale:"es-EC",lang:"es"},ES:{currency:"EUR",rate:3686.26,locale:"es-ES",lang:"es"},CA:{currency:"CAD",rate:2325.14,locale:"en-CA",lang:"en"},GB:{currency:"GBP",rate:4408.05,locale:"en-GB",lang:"en"}};
+let country="CO",language="es";
+const copy={
+es:{navStore:"TIENDA",navHow:"CÓMO COMPRAR",navHelp:"AYUDA",navBuy:"Comprar ahora ↗",country:"PAÍS",language:"IDIOMA",heroTitle:'SUBE DE NIVEL.<br><span>JUEGA EN GRANDE.</span>',heroText:"Tu próxima recarga empieza aquí. Explora paquetes de Free Fire y Roblox, elige el que necesitas y solicita tu pedido con atención directa por WhatsApp.",explore:"Explorar paquetes ↗",how:"Cómo comprar",heroNote:"PEDIDO FÁCIL · PRECIOS VISIBLES · ATENCIÓN PERSONALIZADA",trust1:"⚡ Pedido sencillo",trust1s:"Elige tu paquete en segundos",trust2:"💬 WhatsApp directo",trust2s:"Confirmación personalizada",trust3:"🎮 Dos mundos",trust3s:"Free Fire y Roblox",kicker:"TIENDA ONLINE",storeTitle:"Explora nuestros productos",storeIntro:"Escoge una categoría para ver sus paquetes.",ff:"💎 Free Fire",rb:"🎮 Roblox",currencyNote:"Precios convertidos de forma orientativa a tu moneda. El valor final se confirma por WhatsApp.",step1:"Elige tu paquete",step1t:"Selecciona Free Fire o Roblox y encuentra la opción que buscas.",step2:"Completa tus datos",step2t:"Indica tu ID o usuario, la cantidad y el medio de pago.",step3:"Confirma por WhatsApp",step3t:"Envía el resumen y espera la confirmación antes de pagar.",helpTitle:"Atención clara, de principio a fin",helpText:"Selecciona un producto, escribe tu ID de jugador o usuario, indica cuántos paquetes quieres y elige Nequi o PayPal. WhatsApp abrirá un mensaje con el resumen. El pedido y el pago se confirman directamente con PAISATOP; no envíes dinero antes de recibir la confirmación. Para Roblox, la entrega se coordina mediante Game Pass y PAISATOP te orientará por WhatsApp.",modalTitle:"Completa tu pedido",quantity:"¿Cuántos paquetes quieres?",total:"TOTAL ESTIMADO",payment:"Medio de pago",paymentOption:"Selecciona un medio de pago",hint:"Se abrirá WhatsApp con tu pedido. Allí confirmaremos disponibilidad y te enviaremos las instrucciones de pago. No es un cobro automático.",submit:"Enviar pedido por WhatsApp ↗",choose:"Elegir pack",buy:"Comprar paquete",playerFF:"ID de jugador de Free Fire",playerRB:"Usuario de Roblox",placeholderFF:"Escribe tu ID",placeholderRB:"Escribe tu usuario de Roblox",gamePass:"Entrega por Game Pass",package:"Paquete",best:"MÁS VENDIDO",bestPrice:"MEJOR PRECIO",robuxNoticeTitle:"⚠️ Importante sobre las recargas de Robux",robuxNoticeText:"Los Robux se entregan mediante Game Pass dentro de Roblox. Este proceso puede tardar más que una recarga normal y requiere algunos pasos dentro del juego. Después de enviar tu pedido, PAISATOP te explicará el procedimiento y te guiará por WhatsApp.",
+},
+en:{navStore:"STORE",navHow:"HOW TO BUY",navHelp:"HELP",navBuy:"Shop now ↗",country:"COUNTRY",language:"LANGUAGE",heroTitle:'LEVEL UP.<br><span>PLAY BIG.</span>',heroText:"Your next top-up starts here. Explore Free Fire and Roblox packages, choose what you need, and request your order with direct WhatsApp support.",explore:"Explore packages ↗",how:"How to buy",heroNote:"EASY ORDER · CLEAR PRICES · PERSONAL SUPPORT",trust1:"⚡ Easy ordering",trust1s:"Choose your package in seconds",trust2:"💬 Direct WhatsApp",trust2s:"Personal confirmation",trust3:"🎮 Two worlds",trust3s:"Free Fire and Roblox",kicker:"ONLINE STORE",storeTitle:"Explore our products",storeIntro:"Choose a category to view its packages.",ff:"💎 Free Fire",rb:"🎮 Roblox",currencyNote:"Indicative local-currency display. Final price is confirmed on WhatsApp.",step1:"Choose your package",step1t:"Select Free Fire or Roblox and find the package you want.",step2:"Enter your details",step2t:"Provide your player ID or username, quantity, and payment method.",step3:"Confirm on WhatsApp",step3t:"Send the summary and wait for confirmation before paying.",helpTitle:"Clear support from start to finish",helpText:"Choose a product, enter your player ID or username, select the quantity, and choose Nequi or PayPal. WhatsApp will open with your order summary. PAISATOP confirms the order and payment directly; do not send money before receiving confirmation. Roblox delivery is arranged through a Game Pass, and PAISATOP will guide you on WhatsApp.",modalTitle:"Complete your order",quantity:"How many packages do you want?",total:"ESTIMATED TOTAL",payment:"Payment method",paymentOption:"Choose a payment method",hint:"WhatsApp will open with your order. We will confirm availability and send payment instructions. This is not an automatic charge.",submit:"Send order on WhatsApp ↗",choose:"Choose package",buy:"Buy package",playerFF:"Free Fire player ID",playerRB:"Roblox username",placeholderFF:"Enter your player ID",placeholderRB:"Enter your Roblox username",gamePass:"Delivered through Game Pass",package:"Package",best:"BEST SELLER",bestPrice:"BEST VALUE",robuxNoticeTitle:"⚠️ Important information about Robux",robuxNoticeText:"Robux are delivered through a Game Pass inside Roblox. This process may take longer than a regular top-up and requires a few steps in the game. After you send your order, PAISATOP will explain the process and guide you on WhatsApp."}
+};
+copy.pt={...copy.en,navStore:"LOJA",navHow:"COMO COMPRAR",navHelp:"AJUDA",navBuy:"Comprar agora ↗",country:"PAÍS",language:"IDIOMA",heroTitle:'SUBA DE NÍVEL.<br><span>JOGUE GRANDE.</span>',heroText:"Sua próxima recarga começa aqui. Explore pacotes de Free Fire e Roblox e faça seu pedido com atendimento direto pelo WhatsApp.",explore:"Ver pacotes ↗",how:"Como comprar",heroNote:"PEDIDO FÁCIL · PREÇOS CLAROS · ATENDIMENTO PERSONALIZADO",trust1:"⚡ Pedido simples",trust1s:"Escolha seu pacote em segundos",trust2:"💬 WhatsApp direto",trust2s:"Confirmação personalizada",trust3:"🎮 Dois universos",trust3s:"Free Fire e Roblox",kicker:"LOJA ONLINE",storeTitle:"Explore nossos produtos",storeIntro:"Escolha uma categoria para ver os pacotes.",ff:"💎 Free Fire",rb:"🎮 Roblox",currencyNote:"Conversão indicativa para sua moeda. O valor final será confirmado pelo WhatsApp.",step1:"Escolha seu pacote",step1t:"Selecione Free Fire ou Roblox e encontre o pacote desejado.",step2:"Preencha seus dados",step2t:"Informe seu ID ou usuário, quantidade e forma de pagamento.",step3:"Confirme pelo WhatsApp",step3t:"Envie o resumo e aguarde a confirmação antes de pagar.",helpTitle:"Atendimento claro do início ao fim",helpText:"Escolha um produto, informe seu ID ou nome de usuário, selecione a quantidade e a forma de pagamento. O WhatsApp abrirá com o resumo do pedido. A PAISATOP confirmará o pedido e o pagamento diretamente; não envie dinheiro antes de receber a confirmação. A entrega de Robux é feita por Game Pass, e a PAISATOP orientará você pelo WhatsApp.",modalTitle:"Complete seu pedido",quantity:"Quantos pacotes deseja?",total:"TOTAL ESTIMADO",payment:"Forma de pagamento",paymentOption:"Escolha uma forma de pagamento",hint:"O WhatsApp abrirá com seu pedido. Confirmaremos a disponibilidade e enviaremos as instruções de pagamento. Esta não é uma cobrança automática.",submit:"Enviar pedido pelo WhatsApp ↗",choose:"Escolher pacote",buy:"Comprar pacote",playerFF:"ID de jogador do Free Fire",playerRB:"Nome de usuário do Roblox",placeholderFF:"Digite seu ID",placeholderRB:"Digite seu usuário do Roblox",gamePass:"Entrega por Game Pass",package:"Pacote",best:"MAIS VENDIDO",bestPrice:"MELHOR PREÇO",robuxNoticeTitle:"⚠️ Informação importante sobre Robux",robuxNoticeText:"Os Robux são entregues por meio de um Game Pass dentro do Roblox. Esse processo pode demorar mais. Após enviar seu pedido, a PAISATOP explicará o procedimento e orientará você pelo WhatsApp."};
+copy.es.supportKicker="¿NECESITAS UNA MANO?";copy.es.supportTitle="¿No sabes cómo comprar o tienes un problema?";copy.es.supportText="Estamos aquí para ayudarte. Cuéntanos si necesitas ayuda con un pedido, con el pago o para aprender a usar la página.";copy.es.supportButton="Hablar con soporte por WhatsApp";
+copy.en.supportKicker="NEED A HAND?";copy.en.supportTitle="Not sure how to order or having a problem?";copy.en.supportText="We’re here to help. Tell us if you need help with an order, a payment, or using the website.";copy.en.supportButton="Chat with support on WhatsApp";
+copy.pt.supportKicker="PRECISA DE AJUDA?";copy.pt.supportTitle="Não sabe como comprar ou está com algum problema?";copy.pt.supportText="Estamos aqui para ajudar. Conte se precisa de ajuda com um pedido, pagamento ou para usar o site.";copy.pt.supportButton="Falar com o suporte pelo WhatsApp";
+copy.es.comingKicker="NUEVOS UNIVERSOS EN CAMINO";copy.es.comingTitle="Más juegos, próximamente";copy.es.comingText="Estamos preparando nuevas opciones para que encuentres tus juegos favoritos en PAISATOP.";copy.es.comingStatus="PRÓXIMAMENTE";copy.es.comingFootnote="Estos juegos todavía no están disponibles para comprar. Anunciaremos novedades cuando se habiliten.";
+copy.en.comingKicker="NEW WORLDS ON THE WAY";copy.en.comingTitle="More games coming soon";copy.en.comingText="We’re preparing more options so you can find your favorite games at PAISATOP.";copy.en.comingStatus="COMING SOON";copy.en.comingFootnote="These games are not available to purchase yet. We’ll share updates when they launch.";
+copy.pt.comingKicker="NOVOS UNIVERSOS A CAMINHO";copy.pt.comingTitle="Mais jogos em breve";copy.pt.comingText="Estamos preparando novas opções para você encontrar seus jogos favoritos na PAISATOP.";copy.pt.comingStatus="EM BREVE";copy.pt.comingFootnote="Estes jogos ainda não estão disponíveis para compra. Avisaremos quando forem lançados.";
+
+function currencyValue(cop){return cop/COUNTRIES[country].rate;}
+function money(cop){const cfg=COUNTRIES[country],val=currencyValue(cop);const digits=["USD","EUR","CAD","GBP","BRL"].includes(cfg.currency)?2:0;try{return new Intl.NumberFormat(cfg.locale,{style:"currency",currency:cfg.currency,minimumFractionDigits:digits,maximumFractionDigits:digits}).format(val);}catch(e){return Math.round(val).toLocaleString(cfg.locale)+" "+cfg.currency;}}
+const grid=document.getElementById("packageGrid");
+function applyLanguage(){const t=copy[language];document.documentElement.lang=language;const pay=document.getElementById("payment"),saved=pay.value;pay.innerHTML=country==="CO"?`<option value="">${t.paymentOption}</option><option>Nequi</option><option>PayPal</option>`:`<option value="">${t.paymentOption}</option><option>PayPal</option>`;pay.value=saved;const ids={navStore:"navStore",navHow:"navHow",navHelp:"navHelp",navBuy:"navBuy",country:"countryLabel",language:"languageLabel",heroText:"heroText",explore:"heroExplore",how:"heroHow",heroNote:"heroNote",trust1:"trustOne",trust1s:"trustOneSub",trust2:"trustTwo",trust2s:"trustTwoSub",trust3:"trustThree",trust3s:"trustThreeSub",kicker:"storeKicker",storeTitle:"storeTitle",storeIntro:"storeIntro",currencyNote:"currencyNote",step1:"stepOneTitle",step1t:"stepOneText",step2:"stepTwoTitle",step2t:"stepTwoText",step3:"stepThreeTitle",step3t:"stepThreeText",helpTitle:"helpTitle",helpText:"helpText",modalTitle:"modalTitle",quantity:"quantityLabel",total:"totalLabel",payment:"paymentLabel",hint:"orderHint",submit:"submitOrder"};for(const [k,id] of Object.entries(ids)){const el=document.getElementById(id);if(el)el.textContent=t[k];}document.getElementById("heroTitle").innerHTML=t.heroTitle;for(const [key,id] of Object.entries({comingKicker:"comingKicker",comingTitle:"comingTitle",comingText:"comingText",comingFootnote:"comingFootnote",supportKicker:"supportKicker",supportTitle:"supportTitle",supportText:"supportText",supportButton:"supportButtonText"})){const el=document.getElementById(id);if(el&&t[key])el.textContent=t[key];}for(const id of ["comingStatus1","comingStatus2","comingStatus3","comingStatus4"])document.getElementById(id).textContent=t.comingStatus;document.getElementById("ffTab").textContent=t.ff;document.getElementById("rbTab").textContent=t.rb;document.getElementById("payment").options[0].textContent=t.paymentOption;document.getElementById("robloxNotice").querySelector("h3").textContent=t.robuxNoticeTitle;document.getElementById("robloxNotice").querySelector("p").textContent=t.robuxNoticeText;renderCatalog();if(selectedProduct)updateTotal();}
+function applyCountry(){country=countrySelect.value;language=COUNTRIES[country].lang;languageSelect.value=language;applyLanguage();}
+countrySelect.addEventListener("change",applyCountry);languageSelect.addEventListener("change",()=>{language=languageSelect.value;applyLanguage();});
+function renderCatalog(){grid.innerHTML="";grid.classList.toggle("robux-grid",activeCategory==="roblox");document.getElementById("robloxNotice").hidden=activeCategory!=="roblox";
+const t=copy[language];catalogs[activeCategory].items.forEach(p=>{const card=document.createElement("article");const detailText=language!=="es"&&language!=="pt"?(p.detail==="Paquete inicial"?"Starter package":p.detail==="Una opción popular"?"A popular choice":p.detail==="El favorito de PAISATOP"?"PAISATOP favorite":p.detail==="Para recargar más"?"More diamonds":p.detail==="Paquete grande"?"Large package":p.detail==="Para los que van en grande"?"For big top-ups":p.detail==="Paquete premium"?"Premium package":"Roblox package"):p.detail;
+if(activeCategory==="roblox"){card.className="robux-card"+(p.bestSeller?" best-seller":"");card.innerHTML=`<div class="robux-icon"><svg class="robux-coin" viewBox="0 0 100 100" role="img" aria-label="Robux"><defs><linearGradient id="robuxGold" x1="0" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff0a5"/><stop offset=".52" stop-color="#d9b65d"/><stop offset="1" stop-color="#f8df91"/></linearGradient></defs><path d="M50 5 91 28 91 72 50 95 9 72 9 28Z" fill="none" stroke="url(#robuxGold)" stroke-width="7" stroke-linejoin="round"/><path d="M50 17 79 34 79 66 50 83 21 66 21 34Z" fill="url(#robuxGold)"/><path d="M40 38H60V62H40Z" fill="#171719"/></svg></div><div class="robux-name">${p.name}</div><div class="robux-unit">ROBUX</div><div class="robux-price">${money(p.price)}</div><button class="btn btn-dark" type="button">${t.choose}</button>`;}
+else{card.className="card"+(p.tag?" featured":"");const tag=p.tag?(p.tag==="MÁS VENDIDO"?t.best:t.bestPrice):"";card.innerHTML=`<div class="card-top"><div class="gem">${p.icon}</div>${tag?`<span class="tag">${tag}</span>`:""}</div><h3>${p.name}</h3><div class="detail">${detailText}</div><div class="price">${money(p.price)}</div><button class="btn ${p.tag?"btn-red":"btn-dark"}" type="button">${t.buy}</button>`;}
+card.style.animationDelay=(Math.min(grid.children.length,10)*45)+"ms";card.querySelector("button").addEventListener("click",()=>openOrder(p));grid.appendChild(card);});}
+function setCategory(c){activeCategory=c;const ff=c==="freefire";document.getElementById("ffTab").classList.toggle("active",ff);document.getElementById("rbTab").classList.toggle("active",!ff);document.getElementById("ffTab").setAttribute("aria-selected",String(ff));document.getElementById("rbTab").setAttribute("aria-selected",String(!ff));renderCatalog();}
+document.getElementById("ffTab").addEventListener("click",()=>setCategory("freefire"));document.getElementById("rbTab").addEventListener("click",()=>setCategory("roblox"));
+const modal=document.getElementById("orderModal");
+function updateTotal(){if(!selectedProduct)return;const q=Math.max(1,Math.min(50,Number(document.getElementById("quantity").value)||1));document.getElementById("totalPreview").textContent=money(selectedProduct.price*q);}
+document.getElementById("quantity").addEventListener("input",updateTotal);
+function openOrder(p){selectedProduct=p;const t=copy[language];document.getElementById("chosenPackage").textContent=activeCategory==="roblox"?`🎮 ${p.name} · ${money(p.price)} · ${t.gamePass}`:`${p.icon} ${p.name} · ${money(p.price)} por paquete`;document.getElementById("playerLabel").textContent=activeCategory==="roblox"?t.playerRB:t.playerFF;document.getElementById("playerId").placeholder=activeCategory==="roblox"?t.placeholderRB:t.placeholderFF;document.getElementById("quantity").value=1;updateTotal();modal.classList.add("open");document.getElementById("playerId").focus();}
+function closeOrder(){modal.classList.remove("open")}document.getElementById("closeModal").addEventListener("click",closeOrder);modal.addEventListener("click",e=>{if(e.target===modal)closeOrder()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOrder()});
+document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();const playerId=document.getElementById("playerId").value.trim(),quantity=Number(document.getElementById("quantity").value),payment=document.getElementById("payment").value;if(!selectedProduct||!playerId||!Number.isInteger(quantity)||quantity<1||quantity>50||!payment)return;
+const isRoblox=activeCategory==="roblox",totalCOP=selectedProduct.price*quantity,t=copy[language];
+const message=["🛍️ *PAISATOP ORDER / PEDIDO*","━━━━━━━━━━━━━━━━━━━━",language==="en"?"Hello! I would like to place this order:":"¡Hola! Quiero solicitar el siguiente pedido:","", "🎮 *ORDER DETAILS / DETALLES*",`• Country / País: ${countrySelect.options[countrySelect.selectedIndex].text}`,`• Game / Juego: ${catalogs[activeCategory].label}`,`• ${t.package}: ${selectedProduct.name}`,`• Quantity / Cantidad: ${quantity}`,`• Display currency / Moneda mostrada: ${money(selectedProduct.price)} per package`,`• Estimated total / Total estimado: ${money(totalCOP)}`,`• Reference base price / Precio base: ${totalCOP.toLocaleString("es-CO")} COP`,"",`👤 *PLAYER DETAILS / DATOS DEL JUGADOR*`,`• ${isRoblox?"Roblox username / Usuario de Roblox":"Player ID / ID de jugador"}: ${playerId}`,"",`💳 *PAYMENT / PAGO*`,`• ${payment}`,...(isRoblox?["","⚠️ *ROBLOX DELIVERY / ENTREGA DE ROBUX*","Delivery is made through a Roblox Game Pass. Please wait for PAISATOP's instructions."]:[]),"","━━━━━━━━━━━━━━━━━━━━",language==="en"?"Please confirm availability and final amount before payment. I have not paid yet.":"Por favor, confirmen disponibilidad y el total final antes del pago. Aún no he realizado el pago.","¡Gracias! / Thank you! 💎"].join("\n");
+window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");closeOrder();});
+document.getElementById("supportButton").addEventListener("click",()=>{const countryName=countrySelect.options[countrySelect.selectedIndex].text;const messages={es:`¡Hola, soporte de PAISATOP! 👋 Necesito ayuda con la página.\n\nMi país: ${countryName}\nNecesito ayuda con: (un pedido / un pago / cómo usar la página / otro).\n\n¿Me pueden orientar, por favor?`,en:`Hello PAISATOP support! 👋 I need help with the website.\n\nMy country: ${countryName}\nI need help with: (an order / a payment / using the website / something else).\n\nCould you please guide me?`,pt:`Olá, suporte da PAISATOP! 👋 Preciso de ajuda com o site.\n\nMeu país: ${countryName}\nPreciso de ajuda com: (um pedido / um pagamento / como usar o site / outro).\n\nPodem me orientar, por favor?`};window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(messages[language]||messages.es),"_blank","noopener");});
+document.getElementById("year").textContent=new Date().getFullYear();applyLanguage();
 </script>
-</body>
-</html>
+</body></html>
